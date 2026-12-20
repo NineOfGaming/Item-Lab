@@ -1,16 +1,16 @@
 package dev.nineofgaming.itemlab.mixin.client;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.mojang.blaze3d.pipeline.RenderTarget;
 import dev.nineofgaming.itemlab.editor.ui.preview.DirectItemPreviewRenderState;
 import dev.nineofgaming.itemlab.editor.ui.preview.DirectItemPreviewRenderer;
 import dev.nineofgaming.itemlab.editor.ui.preview.NativePreviewCompositor;
 import dev.nineofgaming.itemlab.editor.ui.preview.ShelfPreviewRenderState;
 import dev.nineofgaming.itemlab.editor.ui.preview.ShelfPreviewRenderer;
-import com.mojang.blaze3d.pipeline.RenderTarget;
 import net.minecraft.client.gui.render.GuiRenderer;
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
 //? if <26.2 {
-/*import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
+/*import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 *///?}
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
@@ -22,7 +22,6 @@ import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.HashMap;
@@ -65,27 +64,18 @@ public abstract class GuiRendererMixin {
         this.pictureInPictureRenderers = extended;
     }
 
-    //? if >=26.2 {
-    @Redirect(
+    @ModifyExpressionValue(
         method = "draw",
         at = @At(
             value = "INVOKE",
+            //? if >=26.2 {
             target = "Lnet/minecraft/client/renderer/GameRenderer;mainRenderTarget()Lcom/mojang/blaze3d/pipeline/RenderTarget;"
+            //?} else {
+            /*target = "Lnet/minecraft/client/Minecraft;getMainRenderTarget()Lcom/mojang/blaze3d/pipeline/RenderTarget;"
+            *///?}
         )
     )
-    private RenderTarget itemlab$useNativePreviewTarget(net.minecraft.client.renderer.GameRenderer gameRenderer) {
-        return NativePreviewCompositor.resolveRenderTarget(gameRenderer.mainRenderTarget());
+    private RenderTarget itemlab$useNativePreviewTarget(RenderTarget original) {
+        return NativePreviewCompositor.resolveRenderTarget(original);
     }
-    //?} else {
-    /*@Redirect(
-            method = "draw",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/client/Minecraft;getMainRenderTarget()Lcom/mojang/blaze3d/pipeline/RenderTarget;"
-            )
-    )
-    private RenderTarget itemlab$useNativePreviewTarget(Minecraft client) {
-        return NativePreviewCompositor.resolveRenderTarget(client.getMainRenderTarget());
-    }
-    *///?}
 }
