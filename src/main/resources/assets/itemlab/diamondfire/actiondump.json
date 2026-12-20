@@ -191,6 +191,12 @@
     {
       "aliases": [],
       "codeblock": "SET VARIABLE",
+      "display_name": "Get Item Cooldown Group",
+      "id": "GetItemCdGroup"
+    },
+    {
+      "aliases": [],
+      "codeblock": "SET VARIABLE",
       "display_name": "Get Item Color",
       "id": "GetItemColor"
     },
@@ -271,6 +277,12 @@
       "codeblock": "SET VARIABLE",
       "display_name": "Get Item Tooltip Style",
       "id": "GetTooltipStyle"
+    },
+    {
+      "aliases": [],
+      "codeblock": "SET VARIABLE",
+      "display_name": "Get Item Use Cooldown",
+      "id": "GetUseCooldown"
     },
     {
       "aliases": [
@@ -383,6 +395,12 @@
       "id": "SetCrossbowProj"
     },
     {
+      "aliases": [],
+      "codeblock": "SET VARIABLE",
+      "display_name": "Set Item Cooldown Group",
+      "id": "SetItemCdGroup"
+    },
+    {
       "aliases": [
         "SetLeatherColor"
       ],
@@ -491,14 +509,20 @@
       "codeblock": "SET VARIABLE",
       "display_name": "Set Item Tooltip Style",
       "id": "SetTooltipStyle"
+    },
+    {
+      "aliases": [],
+      "codeblock": "SET VARIABLE",
+      "display_name": "Set Item Use Cooldown",
+      "id": "SetUseCooldown"
     }
   ],
   "provenance": {
-    "branch": "9.0",
-    "commit": "a4464be4df46b0e8fabc93e21da09e3ce0584e64",
+    "branch": "9.1",
+    "commit": "91f98fde2374b3948b02d2332c472ff983147fcc",
     "dump": "actiondump/actiondump_minimessage.json",
-    "dump_sha256": "fb482aba77b38fb8cd517ce7f9f63915f1451a1fbb56afd5285833b993c97c5c",
-    "patch": "9.0",
+    "dump_sha256": "2600db0f70754527fb79bff195a8c4a7158ccbb86bf39f9a483d177ad0cebc90",
+    "patch": "9.1",
     "patch_source": "versions.patch",
     "repository": "https://github.com/NineOfGaming/df-info"
   },

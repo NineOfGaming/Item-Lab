@@ -1,6 +1,6 @@
 # Refreshing DiamondFire compatibility
 
-The current baseline is Minecraft 26.3 with DiamondFire 9.0. Normal builds and
+The current baseline is Minecraft 26.3 with DiamondFire 9.1. Normal builds and
 gameplay use checked-in data without accessing the network.
 
 When refreshing the action export, update `snapshot-selection.json` to a full
@@ -30,7 +30,7 @@ python -m unittest discover -s tools/diamondfire -p 'test_*.py'
 .\gradlew.bat buildAll
 ```
 
-The refresh from 8.14 through 9.0 adds custom modifier-ID evidence for the current
-Add Item Attribute action and retires `minecraft:map_color`. The remaining item
-signatures still match the reviewed evidence. New dialog actions display items
-without exposing additional item-component editing operations.
+DiamondFire 9.1 adds four Set Variable actions for `minecraft:use_cooldown`.
+They read and write the duration in seconds and the optional cooldown group.
+The similarly named Player Action and If Player blocks operate on the player's
+active cooldown, so they stay out of the item component hint.

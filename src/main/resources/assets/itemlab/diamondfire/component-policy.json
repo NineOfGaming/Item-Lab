@@ -286,6 +286,16 @@
     },
     {
       "actions": [
+        "SET VARIABLE/SetUseCooldown",
+        "SET VARIABLE/GetUseCooldown",
+        "SET VARIABLE/SetItemCdGroup",
+        "SET VARIABLE/GetItemCdGroup"
+      ],
+      "badge": "DF+",
+      "id": "minecraft:use_cooldown"
+    },
+    {
+      "actions": [
         "SET VARIABLE/SetItemLeftover",
         "SET VARIABLE/GetItemLeftover"
       ],
@@ -324,7 +334,7 @@
       "limitation": "Book actions expose pages, title, author, and generation, without filtered-text or resolved-state controls."
     }
   ],
-  "evidence_commit": "a4464be4df46b0e8fabc93e21da09e3ce0584e64",
+  "evidence_commit": "91f98fde2374b3948b02d2332c472ff983147fcc",
   "policy_source": "src/test/resources/diamondfire/component-evidence.json",
   "schema_version": 2
 }

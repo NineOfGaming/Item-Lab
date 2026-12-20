@@ -5857,6 +5857,54 @@
       "aliases": [],
       "codeblockName": "SET VARIABLE",
       "icon": {
+        "additionalInfo": [
+          [
+            "Returns <!italic><red>0<!italic><gray> if the item has no cooldown group."
+          ]
+        ],
+        "arguments": [
+          {
+            "description": [
+              "Variable to set"
+            ],
+            "notes": [],
+            "optional": false,
+            "plural": false,
+            "type": "VARIABLE"
+          },
+          {
+            "description": [
+              "Item to check"
+            ],
+            "notes": [],
+            "optional": false,
+            "plural": false,
+            "type": "ITEM"
+          }
+        ],
+        "deprecatedNote": [],
+        "description": [
+          "Gets an item's cooldown group."
+        ],
+        "material": "RECOVERY_COMPASS",
+        "name": "<!italic><aqua>Get Item Cooldown Group",
+        "returnValues": [
+          {
+            "description": [
+              "Cooldown group key"
+            ],
+            "type": "TEXT"
+          }
+        ],
+        "worksWith": []
+      },
+      "name": "GetItemCdGroup",
+      "tags": []
+    },
+    {
+      "aliases": [],
+      "codeblockName": "SET VARIABLE",
+      "icon": {
         "additionalInfo": [],
         "arguments": [
           {
@@ -6937,6 +6985,54 @@
         "worksWith": []
       },
       "name": "GetTooltipStyle",
+      "tags": []
+    },
+    {
+      "aliases": [],
+      "codeblockName": "SET VARIABLE",
+      "icon": {
+        "additionalInfo": [
+          [
+            "Returns <!italic><red>0<!italic><gray> if the item has no use cooldown."
+          ]
+        ],
+        "arguments": [
+          {
+            "description": [
+              "Variable to set"
+            ],
+            "notes": [],
+            "optional": false,
+            "plural": false,
+            "type": "VARIABLE"
+          },
+          {
+            "description": [
+              "Item to check"
+            ],
+            "notes": [],
+            "optional": false,
+            "plural": false,
+            "type": "ITEM"
+          }
+        ],
+        "deprecatedNote": [],
+        "description": [
+          "Gets an item's cooldown after use."
+        ],
+        "material": "CLOCK",
+        "name": "<!italic><red>Get Item Use Cooldown",
+        "returnValues": [
+          {
+            "description": [
+              "Duration in seconds"
+            ],
+            "type": "NUMBER"
+          }
+        ],
+        "worksWith": []
+      },
+      "name": "GetUseCooldown",
       "tags": []
     },
     {
@@ -9363,6 +9459,73 @@
       "tags": []
     },
     {
+      "aliases": [],
+      "codeblockName": "SET VARIABLE",
+      "icon": {
+        "additionalInfo": [
+          [
+            "Items in the same group share cooldowns.",
+            "New groups have a 1-second use cooldown."
+          ]
+        ],
+        "arguments": [
+          {
+            "description": [
+              "Variable to set"
+            ],
+            "notes": [],
+            "optional": false,
+            "plural": false,
+            "type": "VARIABLE"
+          },
+          {
+            "description": [
+              "Item to change"
+            ],
+            "notes": [],
+            "optional": true,
+            "plural": false,
+            "type": "ITEM"
+          },
+          {
+            "description": [
+              "Cooldown group key"
+            ],
+            "notes": [
+              [
+                "A namespaced key (<!italic><aqua>\"minecraft:<!italic><aqua>\"<!italic><gray> by default)"
+              ]
+            ],
+            "optional": false,
+            "plural": false,
+            "type": "TEXT"
+          },
+          {
+            "text": "<!italic><#FF55AA>OR"
+          },
+          {
+            "description": [
+              "Clears cooldown group"
+            ],
+            "notes": [],
+            "optional": false,
+            "plural": false,
+            "type": "NONE"
+          }
+        ],
+        "deprecatedNote": [],
+        "description": [
+          "Sets an item's cooldown group."
+        ],
+        "material": "RECOVERY_COMPASS",
+        "name": "<!italic><gold>Set Item Cooldown Group",
+        "returnValues": [],
+        "worksWith": []
+      },
+      "name": "SetItemCdGroup",
+      "tags": []
+    },
+    {
       "aliases": [
         "SetLeatherColor"
       ],
@@ -11285,14 +11448,76 @@
       },
       "name": "SetTooltipStyle",
       "tags": []
+    },
+    {
+      "aliases": [],
+      "codeblockName": "SET VARIABLE",
+      "icon": {
+        "additionalInfo": [
+          [
+            "Preserves the item's cooldown group."
+          ]
+        ],
+        "arguments": [
+          {
+            "description": [
+              "Variable to set"
+            ],
+            "notes": [],
+            "optional": false,
+            "plural": false,
+            "type": "VARIABLE"
+          },
+          {
+            "description": [
+              "Item to change"
+            ],
+            "notes": [],
+            "optional": true,
+            "plural": false,
+            "type": "ITEM"
+          },
+          {
+            "description": [
+              "Use cooldown duration in seconds"
+            ],
+            "notes": [],
+            "optional": false,
+            "plural": false,
+            "type": "NUMBER"
+          },
+          {
+            "text": "<!italic><#FF55AA>OR"
+          },
+          {
+            "description": [
+              "Clears cooldown and group"
+            ],
+            "notes": [],
+            "optional": false,
+            "plural": false,
+            "type": "NONE"
+          }
+        ],
+        "deprecatedNote": [],
+        "description": [
+          "Sets an item's cooldown after use."
+        ],
+        "material": "CLOCK",
+        "name": "<!italic><gold>Set Item Use Cooldown",
+        "returnValues": [],
+        "worksWith": []
+      },
+      "name": "SetUseCooldown",
+      "tags": []
     }
   ],
   "provenance": {
-    "branch": "9.0",
-    "commit": "a4464be4df46b0e8fabc93e21da09e3ce0584e64",
+    "branch": "9.1",
+    "commit": "91f98fde2374b3948b02d2332c472ff983147fcc",
     "dump": "actiondump/actiondump_minimessage.json",
-    "dump_sha256": "fb482aba77b38fb8cd517ce7f9f63915f1451a1fbb56afd5285833b993c97c5c",
-    "patch": "9.0",
+    "dump_sha256": "2600db0f70754527fb79bff195a8c4a7158ccbb86bf39f9a483d177ad0cebc90",
+    "patch": "9.1",
     "patch_source": "versions.patch",
     "repository": "https://github.com/NineOfGaming/df-info"
   },

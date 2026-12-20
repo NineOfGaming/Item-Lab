@@ -202,6 +202,11 @@ public final class DiamondFireCompatibilityCheck {
 
     private static void verifyBadges() {
         assertBadge("minecraft:enchantment_glint_override", true, List.of(), DiamondFireComponentSupport.Level.CODEBLOCKS, "DF+");
+        assertBadge("minecraft:use_cooldown", true, List.of("seconds", "cooldown_group"), DiamondFireComponentSupport.Level.CODEBLOCKS, "DF+");
+        require(DiamondFireCompatibilityData.POLICIES.get("minecraft:use_cooldown").actions().equals(List.of(
+            "SET VARIABLE/SetUseCooldown", "SET VARIABLE/GetUseCooldown",
+            "SET VARIABLE/SetItemCdGroup", "SET VARIABLE/GetItemCdGroup")),
+            "Use cooldown must list the item duration and group actions without player timer actions");
         assertBadge("minecraft:custom_data", true, List.of(), DiamondFireComponentSupport.Level.PARTIAL, "DFP");
         assertBadge("minecraft:dye", true, List.of(), DiamondFireComponentSupport.Level.PASSIVE, "DF");
         assertBadge("minecraft:damage_resistant", true, List.of("future_field"), DiamondFireComponentSupport.Level.VERSION_SENSITIVE, "DF~");
@@ -328,7 +333,7 @@ public final class DiamondFireCompatibilityCheck {
             // Only these reviewed object codecs have discovery keys known to be root keys.
             // A list's entry keys or an inline scalar alternative must not imply missing root coverage.
             if (badge.equals("DF+") && Set.of("minecraft:custom_model_data", "minecraft:tooltip_display",
-                "minecraft:food", "minecraft:weapon").contains(id)) {
+                "minecraft:food", "minecraft:use_cooldown", "minecraft:weapon").contains(id)) {
                 require(fields.equals(Set.copyOf(server.discoveredCodecFields())), "Complete object coverage omitted a captured field: " + id);
             }
             if (!component.has("group_expansions")) continue;

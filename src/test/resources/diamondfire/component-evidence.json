@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "scope": "Reviewed field relationships and uncertainty for the pinned 9.0 item-action mappings. DF+ means exposed fields; it does not promise arbitrary values or server retention. Unverified representations and item restrictions remain explicit.",
+  "scope": "Reviewed field relationships and uncertainty for the pinned 9.1 item-action mappings. DF+ describes field exposure. Arbitrary values and server retention are outside its scope.",
   "patch_review": {
-    "date": "2026-11-27",
-    "commit": "a4464be4df46b0e8fabc93e21da09e3ce0584e64",
-    "previous_commit": "a45bcf68360edf4004bbd24e907e5ec3629c6edb",
-    "method": "Compared the 8.14 export with the 9.0 export, including intervening 8.15 and 8.16 updates. The current Add Item Attribute action adds a custom namespaced modifier ID, with a random-ID alternative. Newly added dialog actions display items but do not edit item components.",
+    "date": "2026-12-20",
+    "commit": "91f98fde2374b3948b02d2332c472ff983147fcc",
+    "previous_commit": "a4464be4df46b0e8fabc93e21da09e3ce0584e64",
+    "method": "Compared all 9.0 and 9.1 actions by codeblock and ID. All 95 previously selected records are unchanged. Four new Set Variable actions expose the item use cooldown. Player Action and If Player operate on the player's active timer. Load Saved Inventory changes inventory behavior only.",
     "signing": "SetBookSigned exposes a Sign toggle for book signedness, not a resolved-state or filtered-text input. It is retained in the action snapshot without treating it as coverage of those component fields.",
     "server_baseline": "26.3",
     "retired_components": [
@@ -364,6 +364,24 @@
       "id":"minecraft:unbreakable", "badge":"DF+",
       "rationale":"The Breakability tag exposes unbreakable versus breakable, corresponding to presence/removal of the unit component. Tooltip visibility is a separate tooltip_display field.",
       "fields":[{"path":"$","sources":[{"action":"SetBreakability","codeblock":"SET VARIABLE","operation":"write","path":"/tags/0/options/1/name","expected":"Unbreakable"},{"action":"SetBreakability","codeblock":"SET VARIABLE","operation":"clear","path":"/tags/0/options/0/name","expected":"Breakable"}]}]
+    },
+    {
+      "id": "minecraft:use_cooldown",
+      "badge": "DF+",
+      "rationale": "The item actions expose duration in seconds and an optional namespaced group. Setting a duration preserves the group. Clearing the duration removes both fields. The group can also be cleared independently. New groups default to a one-second cooldown.",
+      "fields": [
+        {"path": "seconds", "sources": [
+          {"action": "SetUseCooldown", "codeblock": "SET VARIABLE", "operation": "write", "path": "/icon/arguments/2/description/0", "expected": "Use cooldown duration in seconds"},
+          {"action": "GetUseCooldown", "codeblock": "SET VARIABLE", "operation": "read", "path": "/icon/returnValues/0/description/0", "expected": "Duration in seconds"},
+          {"action": "SetUseCooldown", "codeblock": "SET VARIABLE", "operation": "clear", "path": "/icon/arguments/4/description/0", "expected": "Clears cooldown and group"}
+        ]},
+        {"path": "cooldown_group", "sources": [
+          {"action": "SetItemCdGroup", "codeblock": "SET VARIABLE", "operation": "write", "path": "/icon/arguments/2/description/0", "expected": "Cooldown group key"},
+          {"action": "GetItemCdGroup", "codeblock": "SET VARIABLE", "operation": "read", "path": "/icon/returnValues/0/description/0", "expected": "Cooldown group key"},
+          {"action": "SetItemCdGroup", "codeblock": "SET VARIABLE", "operation": "clear", "path": "/icon/arguments/4/description/0", "expected": "Clears cooldown group"},
+          {"action": "SetUseCooldown", "codeblock": "SET VARIABLE", "operation": "clear", "path": "/icon/arguments/4/description/0", "expected": "Clears cooldown and group"}
+        ]}
+      ]
     },
     {
       "id":"minecraft:use_remainder", "badge":"DF+",
